@@ -1,5 +1,6 @@
 import catalog from '../../../db/data.json';
 import storefront from '../../../config/storefront.json';
+import { createHmac } from 'crypto';
 
 const configured = () => process.env.PHOENIXD_URL && process.env.PHOENIXD_PASSWORD && process.env.LIGHTNING_SATS_PER_CURRENCY_UNIT;
 
@@ -44,7 +45,13 @@ export default async function handler(req, res) {
     });
     if (!response.ok) throw new Error(`phoenixd returned ${response.status}`);
     const invoice = await response.json();
-    return res.status(200).json({ paymentRequest: invoice.serialized, paymentHash: invoice.paymentHash, amountSat: invoice.amountSat });
+    if (invoice.amountSat !== amountSat || !/^[a-f0-9]{64}$/i.test(String(invoice.paymentHash || '')) || !invoice.serialized) {
+      throw new Error('phoenixd returned an invalid invoice');
+    }
+    const statusToken = createHmac('sha256', process.env.PHOENIXD_PASSWORD)
+      .update(`${invoice.paymentHash}:${amountSat}`)
+      .digest('hex');
+    return res.status(200).json({ paymentRequest: invoice.serialized, paymentHash: invoice.paymentHash, amountSat, statusToken });
   } catch (error) {
     console.error('Phoenixd invoice creation failed:', error.message);
     return res.status(502).json({ error: 'Could not create a Lightning invoice. Please try again.' });

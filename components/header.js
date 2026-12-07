@@ -15,7 +15,7 @@ const Header = () => (
       <Link href="/es/cart">Checkout</Link>
     </nav>
     <div className="header-tools">
-      <a href="/es#productos" aria-label="Buscar productos" className="header-search">⌕</a>
+      <Link href="/es#productos" aria-label="Buscar productos" className="header-search">⌕</Link>
       <Link href="/es/about" aria-label="About this store" className="header-account">?</Link>
       <Link href="/es/cart" aria-label="Carrito" className="header-cart">♧<span>↗</span></Link>
     </div>

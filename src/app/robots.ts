@@ -7,7 +7,9 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: `${siteMetadata.siteUrl}/sitemap.xml`,
-    host: siteMetadata.siteUrl,
+    ...(siteMetadata.siteUrl && {
+      sitemap: `${siteMetadata.siteUrl.replace(/\/$/, '')}/sitemap.xml`,
+      host: siteMetadata.siteUrl,
+    }),
   }
 }

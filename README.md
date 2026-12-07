@@ -23,6 +23,8 @@ PHOENIXD_PASSWORD=your_phoenixd_api_password
 LIGHTNING_SATS_PER_CURRENCY_UNIT=100
 ```
 
+Set `NEXT_PUBLIC_SITE_URL` to the store's canonical HTTPS origin to publish the correct host and sitemap URL in `robots.txt`.
+
 `LIGHTNING_SATS_PER_CURRENCY_UNIT` is a merchant-managed quote rate in satoshis per one unit of the store currency. Update it as the market rate changes; the sample value is illustrative. Checkout is unavailable unless all three variables are set. Invoice creation uses phoenixd `POST /createinvoice`; payment status uses `GET /payments/incoming/{paymentHash}`. The payment hash is returned to the browser only to check its own invoice.
 
 The checkout creates a 15-minute BOLT11 invoice and shows the amount, invoice text and a wallet deep link. A paid status confirms that phoenixd received the invoice amount. This starter does not persist orders, collect shipping details, or provide fulfillment, refunds, inventory, seller accounts, or an order ledger. Add those server-side before operating a production store.

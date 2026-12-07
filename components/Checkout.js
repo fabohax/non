@@ -16,7 +16,8 @@ const Checkout = () => {
     if (!invoice?.paymentHash || invoice.isPaid) return undefined;
     const check = async () => {
       try {
-        const response = await fetch(`/api/lightning/status/${invoice.paymentHash}`);
+        const params = new URLSearchParams({ amountSat: String(invoice.amountSat), token: invoice.statusToken });
+        const response = await fetch(`/api/lightning/status/${invoice.paymentHash}?${params}`);
         const data = await response.json();
         if (response.ok && data.isPaid) {
           setInvoice((current) => ({ ...current, isPaid: true }));
