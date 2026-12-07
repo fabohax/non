@@ -6,6 +6,7 @@ import data from '../db/data.json';
 import storefront from '../config/storefront.json';
 import Header from './header';
 import Footer from './footer';
+import Iconsax from './Iconsax';
 
 export default function HomePage() {
   return (
@@ -27,10 +28,10 @@ export default function HomePage() {
             <p className="hero-submark">{storefront.templateName.toUpperCase()}</p>
             <h2>{storefront.heroHeadline}</h2>
             <p className="hero-manifest">{storefront.heroCopy}</p>
-            <a className="hero-cta" href="#productos">EXPLORE THE STORE <span>→</span></a>
+            <a className="hero-cta" href="#productos">EXPLORE THE STORE <Iconsax name="arrow" /></a>
           </div>
           <aside className="hero-universe">
-            <span className="universe-symbol">✦</span>
+            <span className="universe-symbol"><Iconsax name="sparkle" size={24} /></span>
             <strong>YOUR BRAND<br />/ YOUR RULES</strong>
             <i />
             <span>CUSTOM<br />PRODUCTS<br />YOUR<br />ASSETS</span>
@@ -44,7 +45,7 @@ export default function HomePage() {
             <a className="department-tile" href={item.href} key={item.title}>
               <Image src={item.image} alt="" width={500} height={300} />
               <span className="department-code">{String(index + 1).padStart(2, '0')} / {storefront.name}</span>
-              <strong>{item.title}</strong><span className="department-arrow">→</span>
+              <strong>{item.title}</strong><span className="department-arrow"><Iconsax name="arrow" /></span>
             </a>
           ))}
         </nav>
@@ -52,7 +53,7 @@ export default function HomePage() {
         <section className="collection" id="productos">
           <div className="collection-heading">
             <div><p className="eyebrow">01 — STORE CATALOG</p><h2>{storefront.productsHeading}</h2></div>
-            <Link href="/es#productos" className="view-all">VER TODOS <span>→</span></Link>
+            <Link href="/es#productos" className="view-all">VER TODOS <Iconsax name="arrow" /></Link>
           </div>
           <div className="grid visible non20-grid">
             {data.data.slice(0, 5).map((product, index) => (
@@ -60,8 +61,8 @@ export default function HomePage() {
                 <div className="product-image">
                   <Image width={600} height={600} src={product.image} alt={product.title} />
                   <span className="product-number">N° {String(index + 1).padStart(2, '0')}</span>
-                  <span className="product-open">↗</span>
-                  <span className="product-favorite" aria-hidden="true">♡</span>
+                  <span className="product-open"><Iconsax name="external" /></span>
+                  <span className="product-favorite" aria-hidden="true"><Iconsax name="heart" size={22} /></span>
                 </div>
                 <div className="product-caption"><span>{product.title}</span><span>{product.currency} {product.price.toFixed(2)}</span></div>
               </Link>
@@ -70,9 +71,9 @@ export default function HomePage() {
         </section>
 
         <section className="universe-band" id="colecciones">
-          <div><p className="eyebrow">MADE FOR YOUR NEXT DROP</p><h2>YOUR STORE <span>↔</span> YOUR STORY</h2></div>
+          <div><p className="eyebrow">MADE FOR YOUR NEXT DROP</p><h2>YOUR STORE <Iconsax name="chevrons" /> YOUR STORY</h2></div>
           <p>Bring your own products, images and voice. Start with the sample catalog, then make it yours.</p>
-          <a href="#productos">BROWSE PRODUCTS <span>→</span></a>
+          <a href="#productos">BROWSE PRODUCTS <Iconsax name="arrow" /></a>
         </section>
 
         <section className="manifest-band" id="manifiesto">

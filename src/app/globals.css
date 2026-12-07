@@ -16,9 +16,9 @@ body { margin: 0; color: var(--paper); background: var(--ink); font-family: 'Raj
 .header-actions a:hover, .header-tools a:hover { opacity: .6; }
 .header-actions a:first-child { border-bottom: 1px solid #fff; padding: 9px 0; }
 .header-tools { display: flex; align-items: center; gap: 22px; }
-.header-tools a { font-family: Arial,sans-serif; font-size: 25px; }
+.header-tools a { display: inline-flex; align-items: center; justify-content: center; font-size: 20px; }
+.header-tools svg, .hero-cta svg, .department-arrow svg, .view-all svg, .universe-symbol svg, .product-open svg, .product-favorite svg, .universe-band h2 svg, .x svg { display: block; flex: 0 0 auto; }
 .header-cart { position: relative; }
-.header-cart span { position: absolute; top: -2px; right: -8px; font-size: 10px; }
 .non20-hero { height: min(610px, 64vw); min-height: 480px; position: relative; overflow: hidden; isolation: isolate; background: #161616; }
 .hero-video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.67) contrast(1.08); }
 .hero-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 36%,rgba(0,0,0,.04) 68%,rgba(0,0,0,.54) 100%),linear-gradient(0deg,rgba(0,0,0,.62),transparent 24%); }
@@ -44,7 +44,7 @@ body { margin: 0; color: var(--paper); background: var(--ink); font-family: 'Raj
 .department-tile:hover img { transform:scale(1.06); }
 .department-tile strong { margin-left:auto; font-size:14px; font-weight:400; }
 .department-code { position:absolute; top:12px; left:14px; font:9px 'Roboto Mono',monospace; color:#ddd; }
-.department-arrow { margin-left:16px; font-size:20px; }
+.department-arrow { display:inline-flex; margin-left:16px; }
 .collection { padding: 24px 22px 10px; }
 .collection-heading { display:flex; align-items:flex-end; gap:24px; }
 .collection-heading h2 { margin:6px 0 0; font-size:20px; font-weight:500; }
@@ -60,7 +60,7 @@ body { margin: 0; color: var(--paper); background: var(--ink); font-family: 'Raj
 .product-number { position:absolute; bottom:10px; left:10px; color:#111; font:9px 'Roboto Mono',monospace; mix-blend-mode:multiply; }
 .product-open { position:absolute; right:10px; bottom:7px; color:#111; font-size:19px; opacity:0; transition:opacity .2s; }
 .product-item:hover .product-open { opacity:1; }
-.product-favorite { position:absolute; top:7px; right:10px; padding:0; border:0; background:none; color:#111; font:26px Arial,sans-serif; line-height:1; cursor:pointer; }
+.product-favorite { position:absolute; top:7px; right:10px; padding:0; border:0; background:none; color:#111; line-height:1; }
 .product-caption { display:flex; flex-direction:column; gap:4px; padding:9px 2px; color:#eee; font-size:13px; }
 .product-caption span:last-child { font-family:Arial,sans-serif; font-size:14px; }
 .universe-band { display:grid; grid-template-columns:1.2fr 1fr auto; align-items:center; gap:28px; margin:12px 22px; padding:26px 0; border-top:1px solid #555; border-bottom:1px solid #555; }

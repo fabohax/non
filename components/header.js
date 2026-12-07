@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import storefront from '../config/storefront.json';
+import Iconsax from './Iconsax';
 
 const Header = () => (
   <header className="header">
@@ -15,9 +16,9 @@ const Header = () => (
       <Link href="/es/cart">Checkout</Link>
     </nav>
     <div className="header-tools">
-      <Link href="/es#productos" aria-label="Buscar productos" className="header-search">⌕</Link>
-      <Link href="/es/about" aria-label="About this store" className="header-account">?</Link>
-      <Link href="/es/cart" aria-label="Carrito" className="header-cart">♧<span>↗</span></Link>
+      <Link href="/es#productos" aria-label="Buscar productos" className="header-search"><Iconsax name="search" /></Link>
+      <Link href="/es/about" aria-label="About this store" className="header-account"><Iconsax name="user" /></Link>
+      <Link href="/es/cart" aria-label="Carrito" className="header-cart"><Iconsax name="bag" /></Link>
     </div>
   </header>
 );

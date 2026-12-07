@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { getCart } from './Cart';
+import Iconsax from './Iconsax';
 
 const Checkout = () => {
   const [cartItems, setCartItems] = useState([]);
@@ -65,7 +66,7 @@ const Checkout = () => {
         </button>}
         {invoice && <>
           <p>Amount: <strong>{invoice.amountSat} sats</strong></p>
-          <a className="hero-cta" href={`lightning:${invoice.paymentRequest}`}>OPEN IN LIGHTNING WALLET <span>↗</span></a>
+          <a className="hero-cta" href={`lightning:${invoice.paymentRequest}`}>OPEN IN LIGHTNING WALLET <Iconsax name="external" /></a>
           <textarea readOnly value={invoice.paymentRequest} aria-label="Lightning invoice" onFocus={(event) => event.target.select()} />
           <button type="button" onClick={() => navigator.clipboard?.writeText(invoice.paymentRequest)}>COPY INVOICE</button>
           <p>{invoice.isPaid ? 'Payment received.' : 'Waiting for payment…'}</p>
@@ -76,7 +77,7 @@ const Checkout = () => {
           Read the <Link href="/es/terms" className="hover:underline font-bold">Terms</Link> and <Link href="/es/privacy" className="hover:underline font-bold">Privacy Policy</Link>.
         </span>
       </div>
-      <button onClick={closeCheckout} className="x" aria-label="Cerrar">×</button>
+      <button onClick={closeCheckout} className="x" aria-label="Cerrar"><Iconsax name="close" /></button>
     </div>
   );
 };
