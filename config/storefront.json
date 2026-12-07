@@ -1,0 +1,21 @@
+{
+  "name": "NON",
+  "templateName": "Lightning Store Template",
+  "tagline": "Your work. Your store.",
+  "description": "A customizable storefront for creators to showcase and sell their work with Bitcoin Lightning.",
+  "currency": "PEN",
+  "contactEmail": "store@example.com",
+  "logo": "/non20.png",
+  "heroImage": "/02.avif",
+  "heroVideo": "/hero.mp4",
+  "heroEyebrow": "INDEPENDENT GOODS / LIGHTNING CHECKOUT",
+  "heroHeadline": "MAKE IT YOURS.",
+  "heroCopy": "Add your own products, images and identity. Launch a storefront that is ready for Lightning payments.",
+  "productsHeading": "FEATURED WORK",
+  "categories": [
+    { "title": "APPAREL", "href": "#products", "image": "/02.avif" },
+    { "title": "OBJECTS", "href": "#products", "image": "/12.avif" },
+    { "title": "ART & PRINTS", "href": "#products", "image": "/07.avif" },
+    { "title": "CUSTOM GOODS", "href": "#products", "image": "/10.avif" }
+  ]
+}

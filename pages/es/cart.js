@@ -8,6 +8,7 @@ import { getCart, removeAllFromCart } from '../../components/Cart';
 import Checkout from '../../components/Checkout';
 import Header from './header';
 import Footer from './footer';
+import storefront from '../../config/storefront.json';
 
 function Cart() {
   const router = useRouter();
@@ -39,7 +40,7 @@ function Cart() {
   return (
     <div className="container">
       <Head>
-        <title>Carrito | NON20</title>
+        <title>Carrito | {storefront.name}</title>
       </Head>
       <Header/>
       {cartItems && cartItems.length > 0 ? (

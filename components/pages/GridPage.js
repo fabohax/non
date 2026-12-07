@@ -5,8 +5,9 @@ import Image from 'next/image';
 import data from '../../db/data.json';
 import Header from '../header';
 import Footer from '../footer';
+import storefront from '../../config/storefront.json';
 
-export default function GridPage({ title = 'Catálogo | NON20', top = null }) {
+export default function GridPage({ title = `Catalog | ${storefront.name}`, top = null }) {
   const [products, setProducts] = useState(data.data);
 
   useEffect(() => {

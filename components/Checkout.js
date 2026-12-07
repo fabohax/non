@@ -1,40 +1,78 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { getCart } from './Cart';
 
 const Checkout = () => {
   const [cartItems, setCartItems] = useState([]);
-  const [satoshis, setSatoshis] = useState(null);
+  const [invoice, setInvoice] = useState(null);
+  const [message, setMessage] = useState('');
+  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     setCartItems(getCart());
   }, []);
 
-  const totalPrice = cartItems.reduce((total, item) => total + item.price, 0);
-
   useEffect(() => {
-    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd')
-      .then((response) => response.json())
-      .then((data) => setSatoshis(Math.floor((totalPrice / data.bitcoin.usd) * 100000000)))
-      .catch((error) => console.log('No se pudo consultar el precio de Bitcoin:', error));
-  }, [totalPrice]);
+    if (!invoice?.paymentHash || invoice.isPaid) return undefined;
+    const check = async () => {
+      try {
+        const response = await fetch(`/api/lightning/status/${invoice.paymentHash}`);
+        const data = await response.json();
+        if (response.ok && data.isPaid) {
+          setInvoice((current) => ({ ...current, isPaid: true }));
+          setMessage('Payment received. Your store owner can now confirm the order.');
+        } else if (data.isExpired) {
+          setMessage('This invoice expired. Close checkout and create a new invoice.');
+        }
+      } catch (error) {
+        setMessage('Payment status is temporarily unavailable.');
+      }
+    };
+    const interval = setInterval(check, 5000);
+    check();
+    return () => clearInterval(interval);
+  }, [invoice]);
+
+  const createInvoice = async () => {
+    setCreating(true);
+    setMessage('');
+    try {
+      const response = await fetch('/api/lightning/invoice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: cartItems.map((item) => ({ id: item.id })) }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not create invoice.');
+      setInvoice(data);
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setCreating(false);
+    }
+  };
 
   const closeCheckout = () => window.location.reload();
 
   return (
     <div className="popup">
       <div className="popup-content text-center justify-center items-center">
-        <strong><span>Pedido de demostración</span></strong>
-        <div className="mx-auto bg-white">
-          <Image src="/qr.svg" width={300} height={300} alt="Código QR de demostración" className="w-full rounded-xl" />
-        </div>
-        <p>{cartItems.length} {cartItems.length === 1 ? 'artículo' : 'artículos'} en el carrito.</p>
-        <p>Importe estimado: {satoshis !== null ? satoshis : totalPrice} satoshis.</p>
-        <div className="lnurl">lnurl1dp68gurn8ghj7ampd3kx2ar0veekzar0wd5xjtnrdakj7tnhv4kxctttdehhwm30d3h82unvwqhkx6r0wpc8jerfwdnh2um5xccsl09evg</div>
-        <p className="checkout-notice">Esta pantalla es solo una demostración. No envíes dinero: el QR y la dirección no generan ni verifican pedidos.</p>
+        <strong><span>Lightning checkout</span></strong>
+        <p>{cartItems.length} {cartItems.length === 1 ? 'item' : 'items'} in your cart.</p>
+        {!invoice && <button type="button" onClick={createInvoice} disabled={creating || !cartItems.length} className="hero-cta">
+          {creating ? 'CREATING INVOICE…' : 'CREATE LIGHTNING INVOICE'}
+        </button>}
+        {invoice && <>
+          <p>Amount: <strong>{invoice.amountSat} sats</strong></p>
+          <a className="hero-cta" href={`lightning:${invoice.paymentRequest}`}>OPEN IN LIGHTNING WALLET <span>↗</span></a>
+          <textarea readOnly value={invoice.paymentRequest} aria-label="Lightning invoice" onFocus={(event) => event.target.select()} />
+          <button type="button" onClick={() => navigator.clipboard?.writeText(invoice.paymentRequest)}>COPY INVOICE</button>
+          <p>{invoice.isPaid ? 'Payment received.' : 'Waiting for payment…'}</p>
+        </>}
+        {message && <p role="status">{message}</p>}
+        <p className="checkout-notice">A paid invoice confirms receipt only. Fulfil orders after checking payment against your order records.</p>
         <span>
-          Consulta los <Link href="/es/terms" className="hover:underline font-bold">Términos de servicio</Link> y la <Link href="/es/privacy" className="hover:underline font-bold">Política de privacidad</Link>.
+          Read the <Link href="/es/terms" className="hover:underline font-bold">Terms</Link> and <Link href="/es/privacy" className="hover:underline font-bold">Privacy Policy</Link>.
         </span>
       </div>
       <button onClick={closeCheckout} className="x" aria-label="Cerrar">×</button>
